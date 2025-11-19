@@ -1,0 +1,101 @@
+:root{
+    /* colores de salta */
+    --bg: #f9f7f3;          
+    --surface: #f8e8e8;     
+    --text: #1D1B16;        
+    --muted: #6B675E;
+    --primary: #832626;     
+    --primary-600:#8E2626;
+    --accent: #C7A76C;      
+    --ring: #E7D9B7;
+  
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(29,27,22,.06);
+  }
+  
+  *{box-sizing:border-box}
+  html,body,#root{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+  
+  /* los titulos elegantes serif elegantes */
+  .h1,.h2,.brand{
+    font-size: 1.6rem;     /* Aumenta el tamaño */
+    font-weight: 600;      /* Lo hace más firme */
+    color: var(--primary); /* Bordó poncho */
+    text-decoration: none; /* Sin subrayado */
+    font-family: Marcellus, Georgia, 'Times New Roman', serif;
+    letter-spacing:.2px;
+  }
+  
+  /* Botones */
+  .btn{
+    display:inline-flex; align-items:center; gap:.6rem;
+    height:46px; padding:0 18px; border-radius:999px;
+    border:1px solid transparent; cursor:pointer; user-select:none;
+  }
+  .btn-primary{background:var(--primary); color:#fff}
+  .btn-primary:hover{background:var(--primary-600)}
+  .btn-ghost{background:#fff; color:var(--text); border-color:#EAE6DE}
+  .btn-ghost:hover{background:#F6F2EA}
+  
+  /* Tarjetas */
+  .card{background:var(--surface); border:1px solid #EFEAE1; border-radius:var(--radius); box-shadow:var(--shadow)}
+  
+  /* Navbar */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:saturate(180%) blur(6px);
+    background:color-mix(in oklab, var(--bg) 84%, white 16%);
+    border-bottom:1px solid #EEE6D8;
+  }
+  .nav-inner{max-width:1200px; margin:auto; padding:14px 20px; display:flex; align-items:center; gap:22px}
+  .nav a{color:var(--text); text-decoration:none; font-weight:600}
+  .nav .spacer{flex:1}
+  
+  /* Contenedor genérico */
+  .container{max-width:1200px; margin:auto; padding:32px 20px}
+  
+  /* HERO claro + motivo poncho */
+  .hero{
+    position:relative; overflow:hidden; border-radius:24px;
+    background:linear-gradient(180deg,#FFF, #F8F3EA);
+    border:1px solid #EFE3CF;
+    padding:72px 72px 64px; min-height:380px;
+  }
+  .hero .title{font-size:clamp(36px,5vw,56px)}
+  .hero .subtitle{max-width:760px; color:var(--muted); line-height:1.6}
+  
+  /* Motivo de poncho en el costado (SVG embebido como data-URI) */
+  .hero::after{
+    content:"";
+    position:absolute; inset:auto -120px 0 60%;
+    width:560px; height:100%;
+    background:
+      url("data:image/svg+xml;utf8,\
+      <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 520'>\
+        <defs>\
+          <linearGradient id='g' x1='0' y1='0' x2='1' y2='0'>\
+            <stop offset='0' stop-color='%237A1E1E'/>\
+            <stop offset='1' stop-color='%238E2626'/>\
+          </linearGradient>\
+        </defs>\
+        <rect width='220' height='520' fill='url(%23g)'/>\
+        <g fill='%23C7A76C' opacity='0.85'>\
+          <path d='M0 60 L220 60 L220 90 L0 90 Z'/>\
+          <path d='M0 150 L220 150 L220 180 L0 180 Z'/>\
+          <path d='M0 240 L220 240 L220 270 L0 270 Z'/>\
+          <path d='M0 330 L220 330 L220 360 L0 360 Z'/>\
+          <path d='M0 420 L220 420 L220 450 L0 450 Z'/>\
+        </g>\
+      </svg>") no-repeat right / cover;
+    mask-image:linear-gradient(90deg,transparent 0, #000 14%, #000 84%, transparent 100%);
+    opacity:.18;
+    pointer-events:none;
+  }
+  @media (max-width:900px){ .hero{padding:52px 22px} .hero::after{inset:auto -160px -40px 40%; width:520px} }
+  
